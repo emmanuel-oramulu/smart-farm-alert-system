@@ -2,6 +2,8 @@
 
 Backend that turns soil moisture and temperature readings into watering alerts for maize on loam soil. Readings are currently simulated.
 
+The static dashboard in `frontend/` connects to this API for live severity-change alerts, sensor-reading submission, and optional browser push notifications. The browser keeps its recent readings and received alerts locally; the API currently has no endpoint for historical readings or the current status when a stream first opens.
+
 ## Setup
 
 Run these from `backend/`.
@@ -112,8 +114,17 @@ The thresholds are untested on a real farm. Change them in `src/modules/readings
 
 Notifications are sent when conditions get worse or recover to `ok`, not for repeats, `critical` to `warning`, or a first reading that is `ok`.
 
+## Dashboard
+
+Serve `frontend/` from a static host (or locally with `python3 -m http.server 4173 --directory frontend`) and open it in a browser. In **Farm settings**, set the API base URL (the API origin, without `/api/v1`) and the farm UUID used by the sensor. The local development API defaults to `http://localhost:2027`. Production deployments should serve the dashboard and API over HTTPS and configure the API's CORS policy to allow the dashboard origin.
+
+Push notifications are optional. Provide the API's `VAPID_PUBLIC_KEY` in Farm settings, then enable notifications from the dashboard. The public key is safe to use in the browser; never expose `VAPID_PRIVATE_KEY`. Browser push requires HTTPS (localhost is allowed for development).
+
+The dashboard's live status and alert list update only when the API publishes a severity change. The stream does not send an initial status, so a saved status is labeled as the last known status until a new event arrives. The chart and latest-reading cards use data submitted or received in that browser and are not a farm-wide history.
+
+The API currently has no authentication. Do not expose it to untrusted users or the public internet until authentication and authorization are implemented.
+
 ## Not done yet
 
-- Dashboard and service worker
 - An endpoint for the current status
 - Authentication: anyone who knows a `farmId` can read its stream or post to it
