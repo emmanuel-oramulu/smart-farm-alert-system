@@ -1,0 +1,17 @@
+{
+  "name": "Fieldnote — Smart Farm Alerts",
+  "short_name": "Fieldnote",
+  "description": "Monitor farm sensor readings and receive timely crop alerts.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f9f6",
+  "theme_color": "#153a2c",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

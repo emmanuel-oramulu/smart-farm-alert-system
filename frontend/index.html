@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#153a2c">
+    <meta name="description" content="Monitor farm sensor readings and receive timely crop alerts.">
+    <title>Fieldnote — Smart farm alerts</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="stylesheet" href="./app.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to dashboard</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#overview" aria-label="Fieldnote dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M25.8 5.5C15.4 5.8 8.2 8.6 7 15.2c-.6 3.1 1.4 5.6 4.5 5.1 6.4-1.1 10.9-7.5 14.3-14.8Z"/><path d="M6.5 26.5c2.7-6.1 7.3-10.4 13.9-13.2"/></svg>
+          </span>
+          <span>fieldnote<span class="brand-period">.</span></span>
+        </a>
+        <p class="nav-caption">YOUR FARM</p>
+        <nav class="nav-links">
+          <a class="nav-link active" href="#overview">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+            Overview
+          </a>
+          <a class="nav-link" href="#alerts">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+            Alerts <span class="nav-count" id="alert-count">0</span>
+          </a>
+          <a class="nav-link" href="#readings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16"/><path d="m7 15 4-4 3 2 6-7"/></svg>
+            Readings
+          </a>
+          <a class="nav-link" href="#settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.8h-3l-.3-1.8a8 8 0 0 1-1.8-1l-1.7.7-1.5-2.6 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.5-2.6 1.7.7a8 8 0 0 1 1.8-1l.3-1.8h3l.3 1.8a8 8 0 0 1 1.8 1l1.7-.7 1.5 2.6-1.4 1.1a7 7 0 0 1 0 2Z" transform="translate(-1 -1) scale(1.08)"/></svg>
+            Settings
+          </a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-note">
+            <span class="note-icon" aria-hidden="true">✳</span>
+            <p>Good growing starts with a little attention.</p>
+          </div>
+          <div class="account-row">
+            <span class="avatar" aria-hidden="true">F</span>
+            <span class="account-copy"><strong>Farm dashboard</strong><small>Local device</small></span>
+            <span class="local-dot" title="Data stays on this device"></span>
+          </div>
+        </div>
+      </aside>
+
+      <main id="main" class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M25.8 5.5C15.4 5.8 8.2 8.6 7 15.2c-.6 3.1 1.4 5.6 4.5 5.1 6.4-1.1 10.9-7.5 14.3-14.8Z"/><path d="M6.5 26.5c2.7-6.1 7.3-10.4 13.9-13.2"/></svg></span>
+            <span>fieldnote<span class="brand-period">.</span></span>
+          </div>
+          <div class="topbar-meta">
+            <div class="farm-identity">
+              <span class="field-avatar" aria-hidden="true">✳</span>
+              <span><strong>Maize field</strong><small id="farm-label">Connect a farm to get started</small></span>
+            </div>
+            <span class="connection-pill" id="connection-pill" data-state="offline">
+              <span class="connection-dot"></span><span id="connection-label">Not connected</span>
+            </span>
+          </div>
+          <div class="topbar-date" id="current-date"></div>
+        </header>
+
+        <div class="content-wrap">
+          <section class="welcome-row" id="overview">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span> FIELD OVERVIEW</p>
+              <h1>A better day in the field<span class="heading-period">.</span></h1>
+              <p class="page-description">A clear view of your crop conditions, right when you need it.</p>
+            </div>
+            <a class="button button-dark" href="#readings">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Log a reading
+            </a>
+          </section>
+
+          <section class="status-banner" id="status-banner" data-severity="unknown" aria-live="polite">
+            <div class="status-symbol" id="status-symbol" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg>
+            </div>
+            <div class="status-copy">
+              <span class="status-kicker" id="status-kicker">WAITING FOR FIELD DATA</span>
+              <h2 id="status-title">Connect your farm to get started</h2>
+              <p id="status-message">When the sensor reports a change in conditions, its latest alert will appear here.</p>
+            </div>
+            <div class="status-time"><span>LAST STATUS UPDATE</span><strong id="status-time">No readings yet</strong></div>
+          </section>
+
+          <section class="metrics-grid" aria-label="Latest sensor metrics">
+            <article class="metric-card">
+              <div class="metric-heading"><span class="metric-icon soil-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3c-3 4-6 7.1-6 11a6 6 0 0 0 12 0c0-3.9-3-7-6-11Z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg>
+              </span><span class="metric-label">SOIL MOISTURE</span><span class="metric-tag">SENSOR</span></div>
+              <div class="metric-value"><strong id="soil-value">—</strong><span>%</span></div>
+              <div class="metric-foot"><span id="soil-caption">Waiting for first reading</span><span class="metric-glyph" aria-hidden="true">↗</span></div>
+              <div class="metric-track"><span id="soil-bar" style="width:0%"></span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-heading"><span class="metric-icon temp-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M14 14.8V5a3 3 0 0 0-6 0v9.8a5 5 0 1 0 6 0Z"/><path d="M11 8v9"/></svg>
+              </span><span class="metric-label">AIR TEMPERATURE</span><span class="metric-tag">SENSOR</span></div>
+              <div class="metric-value"><strong id="temp-value">—</strong><span>°C</span></div>
+              <div class="metric-foot"><span id="temp-caption">Waiting for first reading</span><span class="metric-glyph" aria-hidden="true">↗</span></div>
+              <div class="metric-track temp-track"><span id="temp-bar" style="width:0%"></span></div>
+            </article>
+            <article class="metric-card metric-card-quiet">
+              <div class="metric-heading"><span class="metric-icon read-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span><span class="metric-label">LATEST READING</span></div>
+              <div class="metric-value metric-date"><strong id="reading-time">—</strong></div>
+              <div class="metric-foot"><span id="reading-origin">No reading on this device</span></div>
+            </article>
+          </section>
+
+          <div class="dashboard-grid">
+            <section class="panel chart-panel" id="readings">
+              <div class="panel-heading">
+                <div><p class="eyebrow">YOUR FIELD, OVER TIME</p><h2>Moisture readings</h2></div>
+                <span class="period-chip">Recent · This device</span>
+              </div>
+              <div class="chart-summary"><strong id="chart-latest">—</strong><span>Latest recorded</span></div>
+              <div class="chart-wrap">
+                <svg id="moisture-chart" viewBox="0 0 640 190" role="img" aria-labelledby="chart-title chart-desc">
+                  <title id="chart-title">Recent soil moisture readings</title>
+                  <desc id="chart-desc">Readings submitted on this device appear here. No historical readings are available yet.</desc>
+                  <g class="chart-grid" aria-hidden="true"><line x1="42" y1="25" x2="625" y2="25"/><line x1="42" y1="70" x2="625" y2="70"/><line x1="42" y1="115" x2="625" y2="115"/><line x1="42" y1="160" x2="625" y2="160"/></g>
+                  <g class="chart-labels" aria-hidden="true"><text x="0" y="29">100%</text><text x="9" y="74">66%</text><text x="9" y="119">33%</text><text x="20" y="164">0%</text></g>
+                  <path id="chart-area" class="chart-area" d=""></path>
+                  <path id="chart-line" class="chart-line" d=""></path>
+                  <g id="chart-points"></g>
+                  <text id="chart-empty" class="chart-empty" x="334" y="100" text-anchor="middle">Your readings will show up here</text>
+                </svg>
+              </div>
+              <div class="chart-legend"><span><i class="legend-dot"></i> Soil moisture</span><span>Readings are saved only in this browser</span></div>
+            </section>
+
+            <section class="panel alert-panel" id="alerts">
+              <div class="panel-heading">
+                <div><p class="eyebrow">WHAT NEEDS ATTENTION</p><h2>Recent alerts</h2></div>
+                <span class="alert-counter" id="alert-counter">0</span>
+              </div>
+              <div class="alert-list" id="alert-list" aria-live="polite">
+                <div class="empty-state">
+                  <span class="empty-icon" aria-hidden="true">✳</span>
+                  <strong>All quiet for now</strong>
+                  <span>New alerts will appear here when field conditions change.</span>
+                </div>
+              </div>
+              <p class="panel-footnote">Alerts arrive when the sensor's severity changes.</p>
+            </section>
+          </div>
+
+          <div class="lower-grid">
+            <section class="panel reading-panel">
+              <div class="panel-heading">
+                <div><p class="eyebrow">SENSOR INPUT</p><h2>Send a reading</h2></div>
+                <span class="form-step">01 <span>/</span> 01</span>
+              </div>
+              <p class="panel-intro">Submit a sensor reading to your connected farm. The API validates it and evaluates its alert rules.</p>
+              <form id="reading-form">
+                <div class="form-fields">
+                  <label class="field-label" for="soil-input">Soil moisture <span>(%)</span>
+                    <input id="soil-input" name="soil" type="number" min="0" max="100" step="0.1" placeholder="e.g. 24.5" required>
+                  </label>
+                  <label class="field-label" for="temp-input">Air temperature <span>(°C)</span>
+                    <input id="temp-input" name="temp" type="number" min="-50" max="100" step="0.1" placeholder="e.g. 29.0" required>
+                  </label>
+                </div>
+                <button class="button button-green" id="submit-reading" type="submit">
+                  Send to farm <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                </button>
+                <p class="form-feedback" id="reading-feedback" aria-live="polite"></p>
+              </form>
+            </section>
+
+            <section class="panel notification-panel">
+              <span class="notification-art" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><path d="M48 26a16 16 0 0 0-32 0c0 19-8 19-8 24h48c0-5-8-5-8-24Z"/><path d="M26 56a7 7 0 0 0 12 0"/><path d="m49 10 4-4m-38 4-4-4"/></svg>
+              </span>
+              <p class="eyebrow">STAY IN THE LOOP</p>
+              <h2>Alerts, wherever you are.</h2>
+              <p>Turn on browser notifications so important field changes don't pass you by.</p>
+              <button class="button button-outline" id="notification-button" type="button">Enable notifications</button>
+              <p class="form-feedback" id="notification-feedback" aria-live="polite"></p>
+            </section>
+          </div>
+
+          <section class="panel settings-panel" id="settings">
+            <div class="panel-heading">
+              <div><p class="eyebrow">CONNECTION</p><h2>Farm settings</h2></div>
+              <span class="private-badge"><span aria-hidden="true">●</span> Saved on this device</span>
+            </div>
+            <p class="panel-intro">Connect the dashboard to your API and farm. These settings are kept in this browser only.</p>
+            <form id="settings-form">
+              <div class="settings-fields">
+                <label class="field-label" for="api-url">API base URL
+                  <input id="api-url" name="apiUrl" type="url" inputmode="url" placeholder="https://your-api.example.com" autocomplete="url" required>
+                  <span class="field-hint">The API's origin, without <code>/api/v1</code>. Use HTTPS in production.</span>
+                </label>
+                <label class="field-label" for="farm-id">Farm ID
+                  <input id="farm-id" name="farmId" type="text" inputmode="text" spellcheck="false" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" required>
+                  <span class="field-hint">The UUID used by your sensor and alert stream.</span>
+                </label>
+                <label class="field-label settings-key" for="vapid-key">Push public key <span class="optional-label">OPTIONAL</span>
+                  <input id="vapid-key" name="vapidKey" type="password" autocomplete="off" spellcheck="false" placeholder="VAPID public key">
+                  <span class="field-hint">The public VAPID key from your API environment. Never enter the private key.</span>
+                </label>
+              </div>
+              <div class="settings-actions">
+                <button class="button button-dark" type="submit">Save &amp; connect</button>
+                <span class="settings-feedback" id="settings-feedback" role="status"></span>
+              </div>
+            </form>
+          </section>
+          <footer class="page-footer"><span>FIELDNOTE <span class="footer-dot">✳</span> SMART FARM ALERTS</span><span>Thresholds are configured by your farm's API.</span></footer>
+        </div>
+      </main>
+    </div>
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+  </body>
+</html>
